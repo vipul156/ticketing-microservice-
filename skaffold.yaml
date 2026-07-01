@@ -1,0 +1,45 @@
+apiVersion: skaffold/v4beta14
+kind: Config
+metadata:
+  name: ticket-booking
+build:
+  artifacts:
+    - image: auth
+      context: auth
+      docker:
+        dockerfile: dockerfile
+    - image: client
+      context: client
+      docker:
+        dockerfile: Dockerfile
+    - image: expiration
+      context: expiration
+      docker:
+        dockerfile: dockerfile
+    - image: order
+      context: orders
+      docker:
+        dockerfile: dockerfile
+    - image: payment
+      context: payments
+      docker:
+        dockerfile: dockerfile
+    - image: ticket
+      context: tickets
+      docker:
+        dockerfile: dockerfile
+manifests:
+  rawYaml:
+    - infra/k8s/auth-depl.yaml
+    - infra/k8s/auth-mongo-depl.yaml
+    - infra/k8s/client-depl.yaml
+    - infra/k8s/expiration-depl.yaml
+    - infra/k8s/expiration-redis-depl.yaml
+    - infra/k8s/ingress-srv.yaml
+    - infra/k8s/nats-depl.yaml
+    - infra/k8s/order-depl.yaml
+    - infra/k8s/order-mongo.yaml
+    - infra/k8s/payment-depl.yaml
+    - infra/k8s/payment-mongo-depl.yaml
+    - infra/k8s/ticket-depl.yaml
+    - infra/k8s/ticket-mongo.yaml
